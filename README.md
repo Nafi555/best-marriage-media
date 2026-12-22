@@ -7,7 +7,7 @@
 - Default branch: `main`
 - Vercel project: `best-marriage-media`
 - Site language: **Bengali only**. All visitor-facing text, labels, buttons, profile details, FAQs, and messages must remain in Bengali.
-- Brand direction: **maroon, cream, and gold**. Use this palette consistently; do not introduce unrelated purple, magenta, blue, or other brand colors.
+- Brand direction: preserve the **existing purple/violet and magenta palette**, with the existing gold accents and light backgrounds as currently implemented. The purple/magenta look in the live design is intentional and user-approved. Do not change it to maroon/cream/gold. Do not redesign the color identity unless the user explicitly asks.
 - Use the user's approved original full logo from `/assets/logo.webp`. Do not redraw, replace, distort, or substitute the logo mark/wordmark unless the user explicitly requests it.
 
 ## User-approved business and website requirements
@@ -29,13 +29,16 @@
 - **Static-site limitation:** there is no verified admin dashboard, backend, database, authentication, customer-management system, or persistent form/proposal storage. Do not claim these exist. A future request for real admin-managed profiles or persistent submissions requires a backend/database and must be discussed before implementation.
 - WhatsApp links are outbound links. They open WhatsApp; they do not themselves create a stored registration record.
 
-## Important visual QA note
-The currently committed `index.html` has CSS variables for a **purple/magenta/gold** palette in parts of the stylesheet, while the approved brand direction in this README is **maroon/cream/gold**. On the next visual update, reconcile the implementation with the approved maroon/cream/gold palette without changing the approved logo or removing working sections/features. Do not treat the current CSS colors as the brand specification.
+## Visual identity — confirmed by the user
+- The existing **purple/violet + magenta** appearance is the correct approved direction. Existing gold accents and pale/pink background tones may remain as part of the current design.
+- The current `index.html` uses CSS variables such as `--purple`, `--purple2`, `--magenta`, `--pink`, and `--gold`. Preserve and reuse these existing tokens when styling new or edited sections so the site remains visually consistent.
+- Never replace this palette with maroon/cream/gold. That was an incorrect handover note and is explicitly superseded by this section.
+- Before changing colors, inspect the actual live/source design and the user's latest reference or instruction. Do not globally recolor the site as part of an unrelated edit.
 
 ## Safe update rules — read before every change
 1. Fetch and inspect the latest `main` branch files before editing. Never rely only on an old local copy or previous chat excerpt.
 2. Preserve all working content, links, responsive behavior, profile modal/card interactions, menu behavior, and existing assets unless the user explicitly asks to change them.
-3. Keep the website Bengali-only and maintain the maroon/cream/gold brand palette.
+3. Keep the website Bengali-only and maintain the existing purple/violet + magenta visual identity (with current gold accents).
 4. Keep the exact approved registration fee, WhatsApp number, one-time/no-expiry terms, profile counts, no-photo rule, and no-login/no-search constraints.
 5. Do not add features merely because they seem useful. Ask before introducing new business rules, data collection, payment processing, account systems, search/filter, or backend functionality.
 6. Do not modify the logo or its source asset unless explicitly requested.
@@ -43,6 +46,36 @@ The currently committed `index.html` has CSS variables for a **purple/magenta/go
 8. Update this README whenever the user changes a requirement or a significant implementation/deployment detail. Keep the README consistent with the actual code; clearly flag any known mismatch rather than documenting it as already fixed.
 9. Commit source changes to GitHub and verify the resulting commit/file content.
 10. Deploy to the existing Vercel project and verify the deployment reaches **READY**. Then open the production URL and check the important sections/assets. Do not assume a GitHub push automatically deploys; automatic GitHub-to-Vercel deployment linkage has not been verified.
+
+## Assistant handover: safe editing procedures
+These are operational instructions for the next assistant session. Follow them before making changes; they are not visitor-facing website content.
+
+### Before editing any file
+1. Read this README first, then fetch the latest files from the repository's `main` branch. Treat GitHub as the source of truth; do not rely on an old chat copy or cached HTML.
+2. Inspect the relevant HTML, CSS, JavaScript, and asset references before editing. Identify the smallest safe change and preserve unrelated sections and working behavior.
+3. Keep a copy of the original content/change context available so a failed edit can be reverted. Never overwrite a binary asset with a text placeholder.
+4. Make only the change requested by the user. Do not add new sections, features, policies, sample data, or visual redesigns without permission.
+
+### Logo handling procedure
+- The approved logo file is `assets/logo.webp`. The header currently uses the `.brand img` element; inspect its actual `src` in the latest `index.html` before editing.
+- The header sizing/position is controlled by CSS rules for `.brand` and `.brand img`. There are base rules, mobile media-query rules, and a later “Header refresh” override block. When changing header logo sizing or alignment, inspect **all** matching rules and their order; later rules can override earlier ones. Check both desktop and mobile.
+- If the logo is being replaced, use the exact user-provided logo file. Preserve transparency and aspect ratio; do not recreate, trace, recolor, crop, or use a low-quality screenshot unless explicitly requested.
+- Upload/replace a binary logo as a binary Git object (GitHub Git Data API blob with `encoding: base64`, then tree/commit/ref update), not through a UTF-8 text-file update. Verify the committed asset by fetching it back as base64 and checking that the HTML points to the intended path.
+- If the logo path changes, update every reference in the HTML/CSS and verify that the asset is included in the production deployment. Do not change the logo merely while editing unrelated website content.
+
+### Editing and verification procedure
+1. Make focused edits to the latest `index.html` (or the exact relevant file), preserving existing responsive breakpoints, IDs, event handlers, profile data, modal behavior, and WhatsApp URLs.
+2. Check for malformed HTML, broken CSS braces, JavaScript syntax issues, duplicate/conflicting CSS overrides, and broken asset paths. Prefer reusing existing CSS variables/classes rather than introducing a second styling system.
+3. Verify the Bengali copy, all profile cards and details, navigation/menu, modal open/close behavior, registration fee and WhatsApp CTAs, and mobile/desktop layouts.
+4. Commit the source change to `main` with a clear commit message. Fetch the changed file back from GitHub to confirm the committed content.
+5. Deploy the complete site to the existing Vercel project. Include every referenced asset (especially `assets/logo.webp`); never deploy only the HTML if it depends on external local assets.
+6. Wait for Vercel deployment state **READY**, then verify the production URL and key interactions/assets. Report the live URL only after verification.
+7. After a meaningful change, update this README with the new confirmed requirement, implementation detail, known limitation, or deployment procedure. Do not document an intended change as completed until it is verified.
+
+### Important implementation cautions
+- This project is currently a static frontend. Do not pretend client-side sample profiles or WhatsApp links are backed by a database.
+- A real admin panel, persistent user submissions, editable profile database, authentication, or payment verification requires a backend/service. Explain the implications and obtain approval before adding such infrastructure.
+- Preserve the original logo and established visual language unless the user specifically asks for a change.
 
 ## Backup and deployment
 - GitHub repository is the editable source backup.
@@ -52,4 +85,4 @@ The currently committed `index.html` has CSS variables for a **purple/magenta/go
 - After each production update, verify the live URL, logo, navigation, profile cards/modal, WhatsApp CTAs, and mobile layout.
 
 ## Change log / handover
-- 2026-12-22: Production site and GitHub source backup established; original full logo asset committed as `assets/logo.webp` and used in the header/about area. Current source inspected during handover: `index.html` contains the static-page sections and client-side profile/modal interactions. The visual palette mismatch noted above remains a known follow-up.
+- 2026-12-22: Production site and GitHub source backup established; original full logo asset committed as `assets/logo.webp` and used in the header/about area. Current source inspected during handover: `index.html` contains the static-page sections and client-side profile/modal interactions. Confirmed with user that the existing purple/violet + magenta palette (with gold accents) is correct; previous maroon/cream/gold note was wrong and has been removed.
