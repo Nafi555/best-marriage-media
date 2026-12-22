@@ -25,3 +25,9 @@ The recovered production source is a static HTML site. At the time of backup it 
 
 ## Backup note
 GitHub currently stores the editable site source and vector icon mark. The full original PNG is separately preserved in ChatGPT Library. GitHub-to-Vercel automatic deployment linkage has not been verified, so do not assume every push automatically goes live.
+
+
+## Website assets (easy updates)
+- Main logo: `assets/logo.jpg` (served at `/assets/logo.jpg`).
+- To change the logo in a future update, replace only `assets/logo.jpg` with the new logo file and keep the filename. The header automatically uses this path; no HTML/CSS edits are needed for a normal logo replacement.
+- Keep a copy of the original logo in this folder when adding alternate versions, e.g. `assets/logo-original.webp`.
