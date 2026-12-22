@@ -1,12 +1,27 @@
 # Best Marriage Media
 
-Current production source backup recovered from the live Vercel deployment on 2026-12-22.
+## Production
+- Live: https://bestmarriagemedia.vercel.app
+- Vercel project: `best-marriage-media`
+- Production deployment verified READY: `dpl_8Ujia2yZ3JYcVSduMjCtyFFKCX3c`
+- Website language: Bengali only
+- Brand palette: maroon, cream, gold
 
-- Live site: https://bestmarriagemedia.vercel.app
-- Language: Bengali
-- Design: maroon / cream / gold
-- Main source: `index.html`
-- Logo asset used by the site: `/bmm-logo.webp` (verified HTTP 200 on the live deployment)
-- Original brand logo source is separately preserved in ChatGPT Library at `/Website Source Backups/Best Marriage Media/brand-logo-source.png`.
+## Source backup
+- `index.html`: recovered production HTML, CSS and JavaScript source (static site).
+- `bmm-logo-mark.svg`: vector icon mark only; it is NOT the complete wordmark.
+- `brand-logo-source.png`: original complete brand logo master is preserved in ChatGPT Library at `/Website Source Backups/Best Marriage Media/brand-logo-source.png`.
+- `index.html` is a backup of the live page source; the original live logo asset `/bmm-logo.webp` was verified on production but has not yet been committed as a binary file in this repository.
 
-This is a static HTML site with embedded CSS. No admin dashboard, backend, or database was present in the recovered production source at backup time.
+## Important implementation status
+The recovered production source is a static HTML site. At the time of backup it did not contain an admin dashboard, backend, database, customer-management system, or persistent form processing. Do not assume those features exist.
+
+## Safe update workflow
+1. Edit and test `index.html` locally or in a branch.
+2. Keep all website-facing copy in Bengali and preserve the maroon / cream / gold identity.
+3. Keep the full logo master in the Library backup; use `bmm-logo-mark.svg` only where an icon mark is intended.
+4. Commit changes to `main` only after review.
+5. Deploy to the existing Vercel project and verify the production URL and important assets after deployment.
+
+## Backup note
+GitHub currently stores the editable site source and vector icon mark. The full original PNG is separately preserved in ChatGPT Library. GitHub-to-Vercel automatic deployment linkage has not been verified, so do not assume every push automatically goes live.
